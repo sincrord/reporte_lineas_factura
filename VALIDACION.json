@@ -1,0 +1,18 @@
+{
+  "version": "18.0.1.0.1",
+  "odoo": 18,
+  "problema": "Expected singleton al acceder a campos escalares de una linea con varios impuestos",
+  "correccion": "Eliminar calculos auxiliares sin uso. El XLSX conserva los importes calculados por Odoo: price_subtotal, price_total y su diferencia.",
+  "validacion": {
+    "error_original_reproducido": true,
+    "exportacion_clientes_mes_completo": true,
+    "exportacion_proveedores_mes_completo": true,
+    "exportacion_clientes_periodo_extenso": true,
+    "exportacion_proveedores_periodo_extenso": true,
+    "lineas_con_varios_impuestos": true,
+    "estructura_xlsx_valida": true,
+    "filas_e_importes_coinciden_con_odoo": true,
+    "sin_escrituras_contables": true
+  },
+  "limites": "Pruebas ejecutadas en Odoo 18. No certifica Odoo 19 ni volumenes ilimitados."
+}

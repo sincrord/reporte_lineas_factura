@@ -46,31 +46,8 @@ class XlsInvoiceLineasFac(models.TransientModel):
 
         for invoice in invoices:
 
-            # Variables que antes usabas, las dejo por si luego las ocupas
-            EI = IU = ID = IT = 0.0
-
             for line in invoice.invoice_line_ids:
-                # Estos campos dependen normalmente del módulo CFDI que uses
-                # Si en 19 no existe 'impuesto', comenta este bloque.
-                if line.tax_ids and hasattr(line.tax_ids, 'impuesto'):
-                    if line.tax_ids.impuesto == '002':
-                        if line.tax_ids.amount == 0.0:
-                            IU += ((line.price_unit * line.quantity) * (line.tax_ids.amount / 100))
-                        elif line.tax_ids.amount == 16:
-                            ID += ((line.price_unit * line.quantity) * (line.tax_ids.amount / 100))
-                    elif line.tax_ids.impuesto == '003':
-                        IT += ((line.price_unit * line.quantity) * (line.tax_ids.amount / 100))
-
-                # Campo tipo_comprobante también suele venir de módulo CFDI
-                comproban = ''
-                if hasattr(invoice, 'tipo_comprobante'):
-                    if invoice.tipo_comprobante == 'I':
-                        comproban = 'Ingreso'
-                    elif invoice.tipo_comprobante == 'E':
-                        comproban = 'Egreso'
-                    elif invoice.tipo_comprobante == 'T':
-                        comproban = 'Traslado'
-
+                # Use Odoo line totals: supports multiple taxes, discounts and retentions.
                 vals = {
                     'folio': invoice.name or '',
                     'cliente': invoice.partner_id.name or '',

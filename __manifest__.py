@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Reporte de Líneas Factura',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.0.1',
     'summary': 'Reporte de líneas de factura exportable a XLSX',
     'description': '''Genera reporte desglosado de cada línea de productos contenidos en una factura, exportando el resultado en formato de archivo XLSX. 
                       Basado: Modulo Original de ITAdmin v.14''',
